@@ -1,0 +1,145 @@
+table 'Retail Sales'
+	lineageTag: 3eb9a937-5ef4-4bf9-ae08-1e3f875f8d42
+
+	measure 'Total Sales' = SUM ( 'Retail Sales'[Sales] )
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 126acfa1-fe87-4252-b96f-0f5248ed35f4
+
+	measure 'Total Profit' = SUM ( 'Retail Sales'[Profit] )
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: bf69bedf-77d9-44b4-affd-32c3f7bb56d0
+
+	measure 'Profit Margin' = DIVIDE ( [Total Profit], [Total Sales] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: db49f09f-605b-4ed7-b6b1-d25b6348d119
+
+	measure 'Average Row Discount' = AVERAGE ( 'Retail Sales'[Discount] )
+		formatString: 0.00%
+		lineageTag: 0e7155a5-4094-44e0-a63d-3b198d714374
+
+	measure 'Source Rows' = COALESCE ( COUNTROWS ( 'Retail Sales' ), 0 )
+		formatString: #,0
+		lineageTag: eba8a4ee-e110-49c1-8498-5378dcff7ca8
+
+	measure 'Units Sold' = SUM ( 'Retail Sales'[Quantity] )
+		formatString: #,0
+		lineageTag: 267db94c-5c4c-47e3-86f7-c50631d8a75f
+
+	measure 'Loss Rows' = CALCULATE ( [Source Rows], KEEPFILTERS ( 'Retail Sales'[Profit] < 0 ) )
+		formatString: #,0
+		lineageTag: 01778edd-9bfb-4b5d-8bfa-c49c9e179985
+
+	measure 'Discounted Rows 30%+' = CALCULATE ( [Source Rows], KEEPFILTERS ( 'Retail Sales'[Discount] >= 0.30 ) )
+		formatString: #,0
+		lineageTag: f85e2ee4-d28a-4ad7-bb1c-efed7ff045ef
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: 3c3e0ed7-2ba6-41e9-8f81-247c1d054b66
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+	column Segment
+		dataType: string
+		lineageTag: 38482ce0-0ddc-4a5a-b1bd-3ecf9f854865
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column Country
+		dataType: string
+		lineageTag: 130f1bd3-d0d1-44b0-852c-3f421ca07182
+		summarizeBy: none
+		sourceColumn: Country
+
+	column City
+		dataType: string
+		lineageTag: ed7815ca-37de-48e1-aa49-117723201130
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 1bf3d09c-3143-4f3e-a9b1-abb3f73e6df1
+		summarizeBy: none
+		sourceColumn: State
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: a449b4b4-267d-40b8-babe-e6ff249aeb44
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+	column Region
+		dataType: string
+		lineageTag: 8f47321c-2026-46aa-b05e-209f46a3e9f4
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Category
+		dataType: string
+		lineageTag: 0dc47a83-859a-4c4d-b857-1a27669efd33
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 782ecbef-38f3-4b83-84bb-815d7fbec9b3
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+	column Sales
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 8ecc4545-9e8e-496e-bf23-04bb16a9f8a7
+		summarizeBy: none
+		sourceColumn: Sales
+
+	column Quantity
+		dataType: int64
+		lineageTag: eb019f40-95c4-4064-b64f-f372fd4999a9
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column Discount
+		dataType: decimal
+		formatString: 0%
+		lineageTag: 6275b799-3ce6-446c-9cf3-3856af5774b6
+		summarizeBy: none
+		sourceColumn: Discount
+
+	column Profit
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: bccfa074-0d9e-4bbd-bf7a-3fe04a18836b
+		summarizeBy: none
+		sourceColumn: Profit
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: 97ce6ba4-6104-488f-9f54-982ca922ea48
+		summarizeBy: none
+		sourceColumn: Discount Band
+		sortByColumn: 'Discount Band Order'
+
+	column 'Discount Band Order'
+		dataType: int64
+		isHidden
+		lineageTag: f7c9018f-0e7b-42bc-ad9b-6ae39a3f9398
+		summarizeBy: none
+		sourceColumn: Discount Band Order
+
+	partition 'Retail Sales' = m
+		mode: import
+		source =
+				let
+				    CsvBinary = if RetailCsvPath = "Use pinned GitHub sample"
+				        then Web.Contents("https://raw.githubusercontent.com",
+				            [RelativePath="SudharsanJeevan/Sales-Data-Analysis-Sql-Python/279c74a776c105fe09b834e0ebdf32258f99c175/SampleSuperstore.csv"])
+				        else File.Contents(RetailCsvPath),
+				    Source = Csv.Document(CsvBinary, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Ship Mode", type text}, {"Segment", type text}, {"Country", type text}, {"City", type text}, {"State", type text}, {"Postal Code", type text}, {"Region", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Sales", Currency.Type}, {"Quantity", Int64.Type}, {"Discount", Currency.Type}, {"Profit", Currency.Type}}, "en-US"),
+				    Band = Table.AddColumn(Typed, "Discount Band", each if [Discount] = 0 then "No discount" else if [Discount] < 0.30 then "Below 30%" else "30% or more", type text),
+				    Order = Table.AddColumn(Band, "Discount Band Order", each if [Discount] = 0 then 1 else if [Discount] < 0.30 then 2 else 3, Int64.Type)
+				in
+				    Order

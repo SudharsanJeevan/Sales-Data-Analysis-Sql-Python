@@ -1,0 +1,38 @@
+DEFINE
+    MEASURE 'Retail Sales'[Total Sales] =
+        SUM ( 'Retail Sales'[Sales] )
+    MEASURE 'Retail Sales'[Total Profit] =
+        SUM ( 'Retail Sales'[Profit] )
+    MEASURE 'Retail Sales'[Profit Margin] =
+        DIVIDE ( [Total Profit], [Total Sales] )
+    MEASURE 'Retail Sales'[Average Row Discount] =
+        AVERAGE ( 'Retail Sales'[Discount] )
+    MEASURE 'Retail Sales'[Source Rows] =
+        COALESCE ( COUNTROWS ( 'Retail Sales' ), 0 )
+    MEASURE 'Retail Sales'[Units Sold] =
+        SUM ( 'Retail Sales'[Quantity] )
+    MEASURE 'Retail Sales'[Loss Rows] =
+        CALCULATE ( [Source Rows], KEEPFILTERS ( 'Retail Sales'[Profit] < 0 ) )
+    MEASURE 'Retail Sales'[Discounted Rows 30%+] =
+        CALCULATE ( [Source Rows], KEEPFILTERS ( 'Retail Sales'[Discount] >= 0.30 ) )
+
+EVALUATE
+    ROW (
+        "Sales", [Total Sales],
+        "Profit", [Total Profit],
+        "Margin", [Profit Margin],
+        "Average discount", [Average Row Discount],
+        "Rows", [Source Rows],
+        "Units", [Units Sold],
+        "Loss rows", [Loss Rows],
+        "Discounted rows 30%+", [Discounted Rows 30%+]
+    )
+
+EVALUATE
+    SUMMARIZECOLUMNS (
+        'Retail Sales'[Region],
+        "Sales", [Total Sales],
+        "Profit", [Total Profit],
+        "Margin", [Profit Margin]
+    )
+    ORDER BY 'Retail Sales'[Region]

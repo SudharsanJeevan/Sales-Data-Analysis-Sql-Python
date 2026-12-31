@@ -1,0 +1,4 @@
+expression RetailCsvPath = "Use pinned GitHub sample" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e59384f3-9a45-4ae9-b34c-01bf501d8801
+
+	annotation PBI_ResultType = Text

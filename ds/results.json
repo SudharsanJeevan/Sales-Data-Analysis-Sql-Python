@@ -1,0 +1,133 @@
+{
+  "source_sha256": "3c9453da87a636c71d61183f0965f60ac4f4e0fce00c15c57b287c339b3ca7a0",
+  "source_fields": [
+    "Ship Mode",
+    "Segment",
+    "Country",
+    "City",
+    "State",
+    "Postal Code",
+    "Region",
+    "Category",
+    "Sub-Category",
+    "Sales",
+    "Quantity",
+    "Discount",
+    "Profit"
+  ],
+  "features": [
+    "Region",
+    "Category",
+    "Sub-Category",
+    "Segment",
+    "Quantity",
+    "Discount"
+  ],
+  "target": "Profit < 0",
+  "rows": 9994,
+  "loss_rows": 1871,
+  "train_rows": 7996,
+  "train_loss_rows": 1497,
+  "train_feature_combinations": 2080,
+  "holdout_rows": 1998,
+  "holdout_loss_rows": 374,
+  "holdout_feature_combinations": 524,
+  "group_overlap": 0,
+  "model_probability_cutoff": 0.5,
+  "seed": 42,
+  "numpy_version": "2.6.0",
+  "scikit_learn_version": "1.8.0",
+  "selected_model_by_training_cv_average_precision": "logistic_regression",
+  "training_cv_average_precision": {
+    "discount_30_percent_rule": {
+      "mean": 0.7450544509173775,
+      "std": 0.007025698285378749,
+      "folds": [
+        0.7553092592592593,
+        0.7501544055096546,
+        0.7349759846835926,
+        0.7421551359985784,
+        0.7426774691358026
+      ]
+    },
+    "prevalence_baseline": {
+      "mean": 0.18721852518900658,
+      "std": 0.0002337614552178827,
+      "folds": [
+        0.1875,
+        0.18699186991869918,
+        0.18710888610763454,
+        0.18699186991869918,
+        0.1875
+      ]
+    },
+    "logistic_regression": {
+      "mean": 0.9380814239892251,
+      "std": 0.0033759167996379124,
+      "folds": [
+        0.9424126144298801,
+        0.9394701136923821,
+        0.9341089765300441,
+        0.9402890468164836,
+        0.9341263684773359
+      ]
+    },
+    "random_forest": {
+      "mean": 0.9260263233713569,
+      "std": 0.003481965745276938,
+      "folds": [
+        0.923814065862608,
+        0.9273323443215072,
+        0.921122996399011,
+        0.931490648420443,
+        0.9263715618532165
+      ]
+    }
+  },
+  "holdout_metrics": {
+    "discount_30_percent_rule": {
+      "average_precision": 0.7677240736471349,
+      "roc_auc": 0.869915834672427,
+      "precision_at_cutoff": 0.9653979238754326,
+      "recall_at_cutoff": 0.7459893048128342,
+      "flagged_rows": 289,
+      "true_negatives": 1614,
+      "false_positives": 10,
+      "false_negatives": 95,
+      "true_positives": 279
+    },
+    "prevalence_baseline": {
+      "average_precision": 0.1871871871871872,
+      "roc_auc": 0.5,
+      "precision_at_cutoff": 0.0,
+      "recall_at_cutoff": 0.0,
+      "flagged_rows": 0,
+      "true_negatives": 1624,
+      "false_positives": 0,
+      "false_negatives": 374,
+      "true_positives": 0
+    },
+    "logistic_regression": {
+      "average_precision": 0.9555367255801351,
+      "roc_auc": 0.9880955124996708,
+      "precision_at_cutoff": 0.9688581314878892,
+      "recall_at_cutoff": 0.7486631016042781,
+      "flagged_rows": 289,
+      "true_negatives": 1615,
+      "false_positives": 9,
+      "false_negatives": 94,
+      "true_positives": 280
+    },
+    "random_forest": {
+      "average_precision": 0.9419512164534722,
+      "roc_auc": 0.9803326111008667,
+      "precision_at_cutoff": 0.96875,
+      "recall_at_cutoff": 0.7459893048128342,
+      "flagged_rows": 288,
+      "true_negatives": 1615,
+      "false_positives": 9,
+      "false_negatives": 95,
+      "true_positives": 279
+    }
+  }
+}

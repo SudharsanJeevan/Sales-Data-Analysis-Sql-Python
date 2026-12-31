@@ -102,6 +102,8 @@ original source files are separate.
 
 ## Shareable results
 
-![Loss-risk model summary](../docs/screenshots/loss-risk-summary.png)
+<a href="../docs/screenshots/loss-risk-summary.png"><img src="../docs/screenshots/loss-risk-summary.png" alt="Loss-risk model results" width="420"></a>
+
+<a href="../docs/screenshots/loss-risk-evaluation-output.png"><img src="../docs/screenshots/loss-risk-evaluation-output.png" alt="Actual evaluation output (readable excerpt)" width="420"></a>
 
 [Actual evaluation output excerpt](../docs/screenshots/loss-risk-evaluation-output.png). The 31 Dec 2026 verification run matched all saved holdout and cross-validation metrics exactly.

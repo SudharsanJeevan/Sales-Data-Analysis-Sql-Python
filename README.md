@@ -90,6 +90,12 @@ losses. Keep the rule as a benchmark and test any model on fresh records
 before using it to change a review workflow. The undated sample cannot
 establish future performance or the effect of changing a discount.
 
+### Shareable results
+
+![Loss-risk model results: business question, holdout model comparison, confusion matrix and benchmark](docs/screenshots/loss-risk-summary.png)
+
+[Actual evaluation output (readable excerpt)](docs/screenshots/loss-risk-evaluation-output.png) · [Full recorded JSON](ds/results.json). The original model evaluation was rerun on 31 Dec 2026 with scikit-learn 1.8.0 and NumPy 2.3.5; all holdout and training cross-validation metrics matched the recorded results exactly. The output image is a typeset excerpt of the actual run, not a new prediction interface.
+
 Reproduce the result from the repository root on Windows with Python 3.12:
 
 ```powershell

@@ -99,3 +99,9 @@ The script writes JSON to standard output. [results.json](results.json)
 records the result, source hash, package versions, and split details.
 The code and results are in this extension folder. The BI version and the
 original source files are separate.
+
+## Shareable results
+
+![Loss-risk model summary](../docs/screenshots/loss-risk-summary.png)
+
+[Actual evaluation output excerpt](../docs/screenshots/loss-risk-evaluation-output.png). The 31 Dec 2026 verification run matched all saved holdout and cross-validation metrics exactly.
